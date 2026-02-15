@@ -28,26 +28,29 @@ npm install
 5. キー名を入力（例: "whisper-worker"）
 6. 生成されたキーをコピー
 
-### 3. ローカルで開発サーバーを起動
+### 3. 環境変数の設定
 
-**セキュリティのため、APIキーはファイルに保存せず、環境変数として直接渡します。**
+`.dev.vars.example` をコピーして `.dev.vars` を作成し、API キーを設定します。
 
 ```bash
-# API キーを環境変数として渡して起動
-GROQ_API_KEY=gsk_your_actual_api_key_here npm run dev
+cp .dev.vars.example .dev.vars
 ```
 
-または、シェルで環境変数を設定してから実行:
+`.dev.vars` ファイルを編集して、実際の API キーを記入:
+
+```
+GROQ_API_KEY=gsk_your_actual_api_key_here
+```
+
+**注意**: `.dev.vars` ファイルは `.gitignore` に含まれているため、Git にコミットされません。
+
+### 4. ローカルで開発サーバーを起動
 
 ```bash
-# bash/zsh の場合
-export GROQ_API_KEY=gsk_your_actual_api_key_here
 npm run dev
 ```
 
 ブラウザで `http://localhost:8787` を開いて、音声ファイルをアップロードしてテストできます。
-
-**注意**: API キーは絶対に Git にコミットしないでください。
 
 ## 📦 本番環境へのデプロイ
 
@@ -72,7 +75,7 @@ npx wrangler secret put GROQ_API_KEY
 
 プロンプトが表示されるので、Groq API キーを入力してください。このキーは暗号化されて Cloudflare に保存され、Worker からのみアクセスできます。
 
-### 3. Basic認証の設定（オプション）
+### 3. Basic認証の設定（本番環境・オプション）
 
 **アプリを保護したい場合は、ユーザー名とパスワードを設定します。**
 
@@ -145,8 +148,8 @@ groq-whisper/
 開発サーバーを起動すると、ファイルの変更を監視して自動的にリロードされます。
 
 ```bash
-# API キーを環境変数で渡す
-GROQ_API_KEY=gsk_xxx npm run dev
+# .dev.vars ファイルに API キーを設定してから起動
+npm run dev
 ```
 
 ### TypeScript の型チェック
@@ -161,8 +164,8 @@ npx tsc --noEmit
 
 デプロイする前に、ローカル環境でテストすることを推奨します。
 
-1. API キーを環境変数で設定
-2. `GROQ_API_KEY=gsk_xxx npm run dev` でローカルサーバーを起動
+1. `.dev.vars` ファイルに正しい API キーが設定されているか確認
+2. `npm run dev` でローカルサーバーを起動
 3. 実際の音声ファイルでテスト
 4. エラーがないことを確認してからデプロイ
 
@@ -193,7 +196,7 @@ npx wrangler secret list
 
 ### "GROQ_API_KEY が設定されていません" エラー
 
-- ローカル環境: `GROQ_API_KEY=gsk_xxx npm run dev` のように環境変数を渡して起動
+- ローカル環境: `.dev.vars` ファイルが存在し、正しい API キーが設定されているか確認
 - 本番環境: `npx wrangler secret put GROQ_API_KEY` で API キーを設定
 
 ### "401 Unauthorized" エラー
