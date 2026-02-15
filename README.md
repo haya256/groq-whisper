@@ -135,6 +135,7 @@ groq-whisper/
 │   └── index.ts          # メインの Worker コード
 ├── wrangler.toml          # Cloudflare Workers 設定
 ├── package.json           # 依存関係
+├── package-lock.json      # 依存関係のロックファイル（自動生成）
 ├── tsconfig.json          # TypeScript 設定
 ├── .gitignore             # Git 除外設定
 ├── .dev.vars.example      # 環境変数のサンプル
