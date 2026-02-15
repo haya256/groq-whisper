@@ -1,0 +1,11 @@
+# ローカル開発用の環境変数サンプル
+# このファイルをコピーして .dev.vars を作成し、実際の値を設定してください
+# cp .dev.vars.example .dev.vars
+
+# Groq API キー (https://console.groq.com/ で取得)
+GROQ_API_KEY=gsk_your_api_key_here
+
+# Basic認証（オプション）
+# ローカル開発では不要。本番環境のみ wrangler secret で設定
+# AUTH_USER=your_username
+# AUTH_PASSWORD=your_password

@@ -9,6 +9,7 @@ Groq の Whisper API を使った音声認識 Web アプリケーションです
 - 🌐 **サーバーレス**: Cloudflare Workers で低コスト運用
 - 🇯🇵 **日本語対応**: 日本語音声の文字起こしに最適化
 - 📱 **レスポンシブ**: スマートフォンでも快適に使用可能
+- 🔐 **アクセス制限**: Basic認証でプライベート利用可能
 
 ## 🚀 クイックスタート
 
@@ -71,7 +72,23 @@ npx wrangler secret put GROQ_API_KEY
 
 プロンプトが表示されるので、Groq API キーを入力してください。このキーは暗号化されて Cloudflare に保存され、Worker からのみアクセスできます。
 
-### 3. デプロイ
+### 3. Basic認証の設定（オプション）
+
+**アプリを保護したい場合は、ユーザー名とパスワードを設定します。**
+
+```bash
+# 認証用ユーザー名を設定
+npx wrangler secret put AUTH_USER
+# 例: admin
+
+# 認証用パスワードを設定
+npx wrangler secret put AUTH_PASSWORD
+# 強力なパスワードを設定してください
+```
+
+**注意**: `AUTH_USER` と `AUTH_PASSWORD` を設定しない場合、認証なしで誰でもアクセスできます。
+
+### 4. デプロイ
 
 ```bash
 npm run deploy
@@ -85,6 +102,8 @@ Published groq-whisper-transcriber
 ```
 
 この URL をブラウザで開いて、本番環境で動作確認できます。
+
+**Basic認証を設定した場合**、ブラウザでユーザー名とパスワードの入力が求められます。
 
 ## 🎵 対応している音声フォーマット
 
@@ -115,6 +134,7 @@ groq-whisper/
 ├── package.json           # 依存関係
 ├── tsconfig.json          # TypeScript 設定
 ├── .gitignore             # Git 除外設定
+├── .dev.vars.example      # 環境変数のサンプル
 └── README.md              # このファイル
 ```
 
@@ -164,7 +184,9 @@ npx wrangler secret list
 
 - **API キーの保護**: 環境変数として渡すため、ファイルシステムに保存されません
 - **本番環境のシークレット**: `wrangler secret` コマンドで暗号化されて Cloudflare に保存されます
-- **Git リポジトリ**: API キーは絶対にコミットされません
+- **Git リポジトリ**: API キーは絶対にコミットされません（`.gitignore` で除外）
+- **Basic認証**: `AUTH_USER` と `AUTH_PASSWORD` を設定することで、アクセスを制限できます
+- **認証なし運用**: 認証環境変数を設定しない場合は、誰でもアクセス可能（ローカル開発向け）
 - **CORS**: すべてのオリジンからのアクセスを許可していますが、必要に応じて制限できます
 
 ## ❓ トラブルシューティング
