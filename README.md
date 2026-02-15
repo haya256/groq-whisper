@@ -138,6 +138,7 @@ groq-whisper/
 ├── tsconfig.json          # TypeScript 設定
 ├── .gitignore             # Git 除外設定
 ├── .dev.vars.example      # 環境変数のサンプル
+├── LICENSE                # MITライセンス
 └── README.md              # このファイル
 ```
 
