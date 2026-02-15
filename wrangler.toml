@@ -3,6 +3,6 @@ main = "src/index.ts"
 compatibility_date = "2026-02-15"
 workers_dev = true
 
-# 環境変数（本番環境では wrangler secret put GROQ_API_KEY で設定）
-# [vars]
-# ローカル開発では .dev.vars ファイルを使用
+# シークレット管理
+# 本番環境: wrangler secret put GROQ_API_KEY
+# ローカル開発: GROQ_API_KEY=xxx wrangler dev

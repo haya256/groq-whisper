@@ -1,5 +1,0 @@
-# ローカル開発用の環境変数サンプル
-# このファイルをコピーして .dev.vars を作成し、実際の API キーを設定してください
-
-# Groq API キー (https://console.groq.com/ で取得)
-GROQ_API_KEY=gsk_your_api_key_here
