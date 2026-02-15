@@ -5,6 +5,8 @@
 
 interface Env {
   GROQ_API_KEY: string;
+  AUTH_USER?: string;
+  AUTH_PASSWORD?: string;
 }
 
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/audio/transcriptions';
@@ -17,12 +19,20 @@ export default {
     const corsHeaders = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     };
 
     // OPTIONS リクエスト（プリフライト）
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: corsHeaders });
+    }
+
+    // Basic認証チェック（AUTH_USERとAUTH_PASSWORDが設定されている場合のみ）
+    if (env.AUTH_USER && env.AUTH_PASSWORD) {
+      const authResult = checkBasicAuth(request, env.AUTH_USER, env.AUTH_PASSWORD);
+      if (authResult) {
+        return authResult; // 認証失敗
+      }
     }
 
     // ルーティング
@@ -39,6 +49,47 @@ export default {
     });
   },
 };
+
+/**
+ * Basic認証チェック
+ * 認証失敗時は Response を返し、成功時は null を返す
+ */
+function checkBasicAuth(
+  request: Request,
+  expectedUser: string,
+  expectedPassword: string
+): Response | null {
+  const authHeader = request.headers.get('Authorization');
+
+  if (!authHeader || !authHeader.startsWith('Basic ')) {
+    return new Response('認証が必要です', {
+      status: 401,
+      headers: {
+        'WWW-Authenticate': 'Basic realm="Groq Whisper Transcriber", charset="UTF-8"',
+      },
+    });
+  }
+
+  try {
+    // "Basic " の後のBase64部分を取得
+    const base64Credentials = authHeader.substring(6);
+    const credentials = atob(base64Credentials);
+    const [user, password] = credentials.split(':');
+
+    if (user === expectedUser && password === expectedPassword) {
+      return null; // 認証成功
+    }
+  } catch (error) {
+    // Base64デコードエラーなど
+  }
+
+  return new Response('認証失敗', {
+    status: 401,
+    headers: {
+      'WWW-Authenticate': 'Basic realm="Groq Whisper Transcriber", charset="UTF-8"',
+    },
+  });
+}
 
 /**
  * 文字起こし API エンドポイント
